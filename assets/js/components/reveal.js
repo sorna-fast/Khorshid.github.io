@@ -1,0 +1,1 @@
+import{$$ as n,reg as o}from"../core/dom.js";import{RM as s}from"../core/state.js";let e=null;export function observeReveals(){e&&e.disconnect(),e=new IntersectionObserver(r=>r.forEach(t=>{t.isIntersecting&&(t.target.classList.add("in"),e.unobserve(t.target))}),{rootMargin:"0px 0px -6% 0px"}),n(".reveal").forEach(r=>s?r.classList.add("in"):e.observe(r)),o(()=>e.disconnect())}

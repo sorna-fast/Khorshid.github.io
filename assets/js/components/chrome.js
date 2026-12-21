@@ -1,0 +1,24 @@
+import{$ as n,icon as l,onAction as u}from"../core/dom.js";import{state as i,isHallNow as $}from"../core/state.js";import{store as h}from"../core/store.js";import{t,setLocale as v,LANGS as d}from"../core/i18n.js";import{LOCALE as b}from"../core/format.js";import{pushOverlay as x,popOverlay as L}from"../core/overlays.js";import*as g from"../audio/ambience.js";const c=[["home","index.html"],["works","works.html"],["learn","learn.html"],["forum","forum.html"],["mag","magazine.html"],["exh","exhibition.html"]];export function syncSound(){const e=n("#sndBtn");if(!e)return;e.innerHTML=l(i.muted?"i-mute":"i-snd"),e.setAttribute("aria-pressed",String(!i.muted)),e.title=t("ui.sound")+" — "+(i.muted?t("exh.mute"):t("exh.unmute"));const r=n("#hallMute");r&&(r.innerHTML=l(i.muted?"i-mute":"i-snd"),r.setAttribute("aria-pressed",String(!i.muted)));const s=n("#npState");s&&(s.textContent=i.muted?t("exh.mutedLabel"):t("exh.nowPlaying"))}export function renderChrome(){n("#brandName").textContent=t("ui.brand"),n("#brandTag").textContent=t("ui.tag"),n("#skipLink").textContent=t("ui.skip"),n("#nav").innerHTML=c.map(([a,o])=>`<a href="${o}" data-nav="${a}" class="${i.page===(a==="mag"?"magazine":a==="exh"?"exhibition":a)?"on":""}">${t("ui.nav."+a)}</a>`).join(""),n("#menuNav").innerHTML=c.map(([a,o],p)=>`<a href="${o}" style="transition-delay:${p*.06}s">${t("ui.nav."+a)}<span>${["I","II","III","IV","V","VI"][p]}</span></a>`).join(""),n("#langCur").textContent=d.find(a=>a[0]===i.lang)?.[2]||"EN",n("#langList").innerHTML=d.map(([a,o])=>`<li><button data-act="lang-set" data-lang="${a}" class="${a===i.lang?"cur":""}" role="option" aria-selected="${a===i.lang}">${o}</button></li>`).join(""),n("#menuLangs").innerHTML=d.map(([a,o])=>`<button data-act="lang-set" data-lang="${a}" class="${a===i.lang?"cur":""}">${o}</button>`).join(""),n("#burger").setAttribute("aria-label",t("ui.menu"));const e=i.lang||"en",r=new Intl.DateTimeFormat(b[e],{year:"numeric"}).format(new Date),{links:s}=window.__CONFIG__;n("#ftr").innerHTML=`<div class="wrap">
+    <div class="fgrid">
+      <div class="fb">
+        <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+        <div style="font-family:${e==="fa"?"var(--ff)":"var(--fd)"};font-size:22px;font-weight:600;color:var(--gold2)">${t("ui.brand")}</div>
+        <p>${t("ui.footer.manifesto")}</p>
+        <p style="font-size:12.5px;color:var(--faint)">${t("ui.est")} · ${t("ui.footer.by")}</p>
+      </div>
+      <div><h4>${t("ui.footer.sections")}</h4><ul>${c.slice(1).map(([a,o])=>`<li><a href="${o}">${t("ui.nav."+a)}</a></li>`).join("")}</ul></div>
+      <div><h4>${t("ui.footer.elsewhere")}</h4><ul>
+        <li><a href="${s.github}" target="_blank" rel="noopener">${t("ui.footer.github")} ${l("i-ext")}</a></li>
+        <li><a href="${s.instagram}" target="_blank" rel="noopener">${t("ui.footer.instagram")} ${l("i-ext")}</a></li>
+        <li><a href="${s.print}" target="_blank" rel="noopener">${t("ui.footer.saatchi")} ${l("i-ext")}</a></li>
+        <li><a href="${s.magnum}" target="_blank" rel="noopener">${t("ui.footer.magnum")} ${l("i-ext")}</a></li>
+      </ul></div>
+      <div><h4>${t("ui.footer.contact")}</h4><ul><li><a href="${s.mail}">${t("ui.footer.mail")} ${l("i-ext")}</a></li></ul>
+        <p style="color:var(--faint);font-size:13.5px;margin-top:14px">${t("ui.footer.contactNote")}</p></div>
+    </div>
+    <div class="fbot">
+      <span>© ${r} ${t("ui.brand")} — ${t("ui.footer.rights")}</span>
+      <span style="font-style:italic">${t("ui.footer.made")}</span>
+      <span class="langs" aria-label="${t("ui.footer.changeLang")}">${d.map(([a,o])=>`<button data-act="lang-set" data-lang="${a}" class="${a===e?"cur":""}">${o}</button>`).join("")}</span>
+      <button id="toTop" data-act="top" aria-label="${t("ui.footer.top")}">${l("i-up")}</button>
+    </div></div>`,syncSound()}let f=!1;function y(){const e=n("#menu");e.hidden=!1,requestAnimationFrame(()=>e.classList.add("open")),x(e,m),f=!0,e.querySelector(".ibtn").focus()}function m(){if(!f)return;f=!1,L(n("#menu"));const e=n("#menu");e.classList.remove("open"),setTimeout(()=>{e.hidden=!0},350)}u("menu",y),u("menu-close",m),u("langdd",e=>{const r=n("#langdd");r.classList.toggle("open"),e.setAttribute("aria-expanded",r.classList.contains("open"))}),u("lang-set",e=>{n("#langdd").classList.remove("open"),m(),e.dataset.lang!==i.lang&&v(e.dataset.lang)}),u("sound",()=>{i.muted=!i.muted,h.set("muted",i.muted),i.muted?g.stop():$()&&(g.start(),n("#sndHint")?.remove()),syncSound()}),u("top",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})),document.addEventListener("click",e=>{e.target.closest("#langdd")||n("#langdd")?.classList.remove("open")}),addEventListener("scroll",()=>n("#hdr")?.classList.toggle("scrolled",scrollY>10),{passive:!0}),addEventListener("soundchange",syncSound);export{m as closeMenu};

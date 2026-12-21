@@ -1,0 +1,1 @@
+export const ARTICLES=[{id:"book",tag:"book",iss:3,date:"2026-12-10",mins:6},{id:"lowlight",tag:"essay",iss:2,date:"2026-11-28",mins:4,art:"light"},{id:"ritual",tag:"note",iss:1,date:"2026-11-12",mins:4,art:"dawnline"}];
